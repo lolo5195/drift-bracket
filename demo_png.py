@@ -1,7 +1,7 @@
 """Render the sample PNGs used to show the export to the client.
 
 Builds standings and brackets from the ``cli_demo`` data (the mandatory
-"10 drivers > 0" scenario from PLAN §4.3, plus two ``(0, 0)`` entries) and
+"10 drivers > 0" scenario required by the client, plus two ``(0, 0)`` entries) and
 from a full field of 32 drivers, and writes:
 
 * ``standings_demo.png``          – table 1–32 with dashes + table 33+ (spec case)

@@ -66,7 +66,7 @@ def create_bracket(
             winner_goes_to=_next_round_target("T16", match_number),
         )
 
-    # These rounds start empty and will be populated when T-06 resolves matches.
+    # These rounds start empty and are filled by set_winner as matches are resolved.
     for round_name, match_count, next_round in (
         ("T16", 8, "T8"),
         ("T8", 4, "T4"),

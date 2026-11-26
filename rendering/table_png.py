@@ -1,4 +1,4 @@
-"""T-13: draw the qualification standings as a transparent PNG (Pillow, no UI).
+"""Draw the qualification standings as a transparent PNG (Pillow, no UI).
 
 Input is exactly what ``logic.qualification.split_standings`` returns:
 
@@ -44,7 +44,7 @@ HEADERS: tuple[str, str, str, str] = (
     "Wynik 2. przejazdu",
 )
 
-#: Numbering of the first row in the 33+ table (PLAN §2.1).
+#: Numbering of the first row in the 33+ table.
 EXTRA_FIRST_PLACE = MAIN_PLACES + 1
 
 

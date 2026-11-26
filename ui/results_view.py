@@ -1,4 +1,4 @@
-"""Tab "Wyniki" - qualification standings: places 1-32 and 33+ (T-10)."""
+"""Tab "Wyniki" - qualification standings: places 1-32 and 33+."""
 
 from collections.abc import Iterable
 
@@ -6,7 +6,7 @@ from nicegui import ui
 
 from models import QualificationResult
 from rendering.style import Weight
-# The PNG export (T-13) draws the same table. Sharing its column titles, the
+# The PNG export draws the same table. Sharing its column titles, the
 # 33+ numbering and the bold rule keeps the screen and the PNG identical.
 from rendering.table_png import EXTRA_FIRST_PLACE, HEADERS, score_weights
 from ui.state import AppState
@@ -32,7 +32,7 @@ def build_results_view(state: AppState) -> None:
             ui.label("Wyniki nie zostały jeszcze wygenerowane.")
             return
         _table(enumerate(state.main_standings, start=1))
-        # Zero results and the overflow above 32 (PLAN §2.1).
+        # Zero results and the overflow above 32.
         if state.extra_standings:
             _table(enumerate(state.extra_standings, start=EXTRA_FIRST_PLACE)) \
                 .classes("mt-6").mark("extra-standings")

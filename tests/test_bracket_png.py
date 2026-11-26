@@ -1,4 +1,4 @@
-"""T-14: TOP32 bracket rendered to a transparent PNG without the UI."""
+"""TOP32 bracket rendered to a transparent PNG without the UI."""
 
 from itertools import combinations
 from statistics import mean

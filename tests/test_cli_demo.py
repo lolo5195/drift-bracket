@@ -1,4 +1,4 @@
-"""T-07: console prototype — standings printout, bracket printout, input loop."""
+"""Console prototype — standings printout, bracket printout, input loop."""
 
 import os
 import subprocess
@@ -169,7 +169,7 @@ def test_parse_command_rejects_bad_input(raw: str):
         parse_command(raw, bracket)
 
 
-# --- DoD 1: the whole competition can be played to the podium ----------------
+# --- The whole competition can be played to the podium ----------------
 
 def test_scripted_full_tournament_reaches_podium():
     commands = _commands_for_full_tournament()
@@ -190,7 +190,7 @@ def test_scripted_full_tournament_reaches_podium():
     assert bracket.matches["T32_2"].winner is None
 
 
-# --- DoD 2: bad input never crashes the program -------------------------------
+# --- Bad input never crashes the program -------------------------------
 
 def test_invalid_inputs_are_reported_and_do_not_crash():
     commands = [

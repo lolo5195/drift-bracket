@@ -1,4 +1,4 @@
-"""T-04: split_standings — main table (places 1–32) vs extra table (33+)."""
+"""Split_standings — main table (places 1–32) vs extra table (33+)."""
 
 from models import Driver, QualificationResult
 from logic.qualification import split_standings
@@ -18,7 +18,7 @@ def _make_positive_results(count: int) -> list[QualificationResult]:
     ]
 
 
-# --- DoD 1: 28 positive results → places 1–28 filled, 29–32 are None ---
+# --- 28 positive results → places 1–28 filled, 29–32 are None ---
 
 def test_split_28_positive_pads_main_with_none():
     # Fewer than 32 scored drivers: main must still be length 32, with None = "-"
@@ -36,7 +36,7 @@ def test_split_28_positive_pads_main_with_none():
     assert extra == []
 
 
-# --- DoD 2: 5 zero results → second table; numbering conceptually starts at 33 ---
+# --- 5 zero results → second table; numbering conceptually starts at 33 ---
 
 def test_split_zeros_go_to_extra_table():
     # Mix a few positive scores with true (0, 0) zeros
@@ -59,7 +59,7 @@ def test_split_zeros_go_to_extra_table():
     assert [r.driver.id for r in extra] == [100, 101, 102, 103, 104]
 
 
-# --- DoD 3: 0 drivers → 32 × None and empty 33+ list ---
+# --- 0 drivers → 32 × None and empty 33+ list ---
 
 def test_split_empty_input():
     main, extra = split_standings([])
@@ -68,7 +68,7 @@ def test_split_empty_input():
     assert extra == []
 
 
-# --- DoD 4: 35 positive → 3 overflow drivers at the start of the 33+ list ---
+# --- 35 positive → 3 overflow drivers at the start of the 33+ list ---
 
 def test_split_35_positive_overflow_goes_to_extra():
     # Exactly 35 non-zero results — no (0, 0) mixed in
@@ -87,7 +87,7 @@ def test_split_35_positive_overflow_goes_to_extra():
     assert all(not r.is_zero for r in extra)
 
 
-# --- T-04 opis / §2.1: rows without a name are ignored before sorting ---
+# --- Rows without a name are ignored before sorting ---
 
 def test_split_ignores_rows_without_name():
     named = QualificationResult(driver=Driver(id=1, name="Driver 1"), run1=70, run2=0)

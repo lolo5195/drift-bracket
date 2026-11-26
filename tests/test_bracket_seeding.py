@@ -1,4 +1,4 @@
-"""T-05: create_bracket — TOP32 seeding and static match connections."""
+"""Create_bracket — TOP32 seeding and static match connections."""
 
 from logic.bracket import SEED_PAIRS, create_bracket
 from models import Driver, QualificationResult
@@ -65,7 +65,7 @@ def test_create_bracket_builds_all_32_matches():
     assert all(match.winner is None for match in bracket.matches.values())
     assert bracket.podium == {1: None, 2: None, 3: None, 4: None}
 
-    # Only TOP32 receives drivers while the next rounds wait for T-06.
+    # Only TOP32 receives drivers while the next rounds wait for set_winner.
     for match_id in expected_ids - {
         f"T32_{number}" for number in range(1, 17)
     }:
@@ -73,9 +73,9 @@ def test_create_bracket_builds_all_32_matches():
         assert bracket.matches[match_id].slot_bottom is None
 
 
-# --- DoD 1: exact TOP32 seed pairs ---
+# --- Exact TOP32 seed pairs ---
 
-def test_create_bracket_uses_seed_pairs_from_plan():
+def test_create_bracket_uses_standard_seed_pairs():
     standings = _make_main_standings(32)
     bracket = create_bracket(standings)
 
@@ -91,7 +91,7 @@ def test_create_bracket_uses_seed_pairs_from_plan():
         assert match.slot_bottom is _driver_at_seed(standings, bottom_seed)
 
 
-# --- DoD 2: missing seeds 29–32 become four exact bottom slots ---
+# --- Missing seeds 29–32 become four exact bottom slots ---
 
 def test_create_bracket_with_28_drivers_places_missing_seeds_as_none():
     bracket = create_bracket(_make_main_standings(28))
@@ -115,7 +115,7 @@ def test_create_bracket_with_28_drivers_places_missing_seeds_as_none():
     }
 
 
-# --- DoD 3: regular rounds and the semifinal split are connected ---
+# --- Regular rounds and the semifinal split are connected ---
 
 def test_create_bracket_connects_regular_round_winners():
     matches = create_bracket(_make_main_standings(32)).matches

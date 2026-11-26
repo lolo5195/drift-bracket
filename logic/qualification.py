@@ -7,7 +7,7 @@ def sort_key(r: QualificationResult) -> tuple[int, int]:
     """
     Sort key for QualificationResult.
     Sort by best run (descending), then by worst run (descending).
-    A full tie keeps the input order because sorted() is stable (PLAN §2.1).
+    A full tie keeps the input order because sorted() is stable.
     """
     return (-r.best, -r.worst)
 

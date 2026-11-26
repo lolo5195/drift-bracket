@@ -7,3 +7,9 @@ __pycache__/
 
 .env
 *.log
+# Local planning notes, client materials and AI-assistant config (kept out of the public repo)
+PLAN.md
+Program do wyników i drabinka.md
+Attachments/
+.cursor/
+.github/skills/

@@ -1,4 +1,4 @@
-"""T-10: results view - standings 1-32 and 33+, the better run in bold."""
+"""Results view - standings 1-32 and 33+, the better run in bold."""
 
 import pytest
 from nicegui import ui
@@ -40,7 +40,7 @@ def _names(results: list[QualificationResult | None]) -> list[str | None]:
     # (0, 81) counts as best 81, not as a zero result.
     ([("Driver 2", 80, 79), ("Driver 1", 0, 81)], ["Driver 1", "Driver 2"]),
 ], ids=["spec-example", "full-tie", "zero-first-run"])
-def test_generated_order_matches_T03(rows, expected):
+def test_generated_order_matches_sorting_rules(rows, expected):
     state = _state(*rows)
 
     state.generate_results()
@@ -72,7 +72,7 @@ def test_generate_results_converts_typed_rows():
         ("  Jan Kowalski #77 ", 81, None),   # empty run 2, stray spaces
         ("", 95, 90),                        # scores but no name
         ("Piotr Nowak #12", None, None),     # name only
-        ("", None, None),                    # the empty last row (T-09)
+        ("", None, None),                    # the empty last row
     )
 
     state.generate_results()
@@ -154,7 +154,7 @@ def _is_bold(user: User, marker: str) -> bool:
 
 async def test_generate_shows_standings_in_logic_order(user: User) -> None:
     await user.open("/")
-    # The T-03 spec example, typed in shuffled order.
+    # The tie-break example from the sorting tests, typed in shuffled order.
     _enter(user, 1, "Adam Wiśniewski #5", "81", "0")
     _enter(user, 2, "Jan Kowalski #77", "81", "76")
     _enter(user, 3, "Piotr Nowak #12", "56", "81")
