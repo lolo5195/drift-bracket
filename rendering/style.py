@@ -133,7 +133,7 @@ class Box:
 def fonts_dir() -> Path:
     """Directory with the bundled ``.ttf`` files.
 
-    Uses PyInstaller's unpack directory when the app is frozen (T-17), so the
+    Uses PyInstaller's unpack directory when the app is frozen, so the
     same code works from a checkout and from a one-file executable.
     """
     base = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent.parent))

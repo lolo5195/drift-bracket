@@ -1,4 +1,4 @@
-"""T-08: application skeleton - three tabs and AppState as the only state."""
+"""Application skeleton - three tabs and AppState as the only state."""
 
 from nicegui import ui
 from nicegui.testing import User
@@ -28,7 +28,7 @@ def test_app_state_instances_do_not_share_lists():
 
 
 # --- GUI: NiceGUI's simulated user runs main.py, no browser needed -----------
-# The `user` fixture fails a test on any ERROR log, which covers the DoD
+# The `user` fixture fails a test on any ERROR log, which covers the requirement
 # "zakładki przełączają się bez błędów w konsoli".
 
 def _tab_panels(user: User) -> ui.tab_panels:

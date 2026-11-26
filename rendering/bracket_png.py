@@ -1,4 +1,4 @@
-"""T-14: draw the TOP32 bracket as a transparent PNG with Pillow (no UI).
+"""Draw the TOP32 bracket as a transparent PNG with Pillow (no UI).
 
 The picture follows the client's own template (the graphic attached to the
 requirements) and their sketch of the centre:

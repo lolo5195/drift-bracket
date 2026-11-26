@@ -1,4 +1,4 @@
-"""T-13: standings table rendered to a transparent PNG without the UI."""
+"""Standings table rendered to a transparent PNG without the UI."""
 
 import re
 from pathlib import Path
@@ -26,7 +26,7 @@ def _rgb_close(pixel: tuple[int, ...], colour: tuple[int, ...], tolerance: int =
     return all(abs(a - b) <= tolerance for a, b in zip(pixel[:3], colour[:3]))
 
 
-# --- DoD 1: transparent background, no white rectangles ----------------------
+# --- Transparent background, no white rectangles ----------------------
 
 def test_render_is_rgba_with_transparent_corners():
     main, extra = _demo_standings()
@@ -57,7 +57,7 @@ def test_header_uses_client_accent_colour():
     assert _rgb_close(image.getpixel((x, y)), CLIENT_LIGHT.accent)
 
 
-# --- DoD 2: the better run is bold -------------------------------------------
+# --- The better run is bold -------------------------------------------
 
 @pytest.mark.parametrize(
     ("run1", "run2", "expected"),
@@ -83,7 +83,7 @@ def test_bold_is_a_separate_font_file():
     assert bold.getlength("Kowalski") > regular.getlength("Kowalski")
 
 
-# --- DoD 3: long names stay inside the column --------------------------------
+# --- Long names stay inside the column --------------------------------
 
 def test_long_name_is_shrunk_or_ellipsised_to_fit():
     painter = Painter(100, 100)
@@ -106,7 +106,7 @@ def test_short_name_is_untouched():
     assert (text, size) == ("Jan Kowalski #77", STYLE.text_size)
 
 
-# --- DoD 4: saving works without the UI --------------------------------------
+# --- Saving works without the UI --------------------------------------
 
 def test_saves_png_file_without_ui(tmp_path):
     main, extra = _demo_standings()
@@ -120,7 +120,7 @@ def test_saves_png_file_without_ui(tmp_path):
 
 
 def test_rendering_layer_does_not_import_ui():
-    """Architecture rule from PLAN §1.2: rendering/ never touches ui/ or NiceGUI."""
+    """Architecture rule: rendering/ never touches ui/ or NiceGUI."""
     for path in RENDERING_DIR.glob("*.py"):
         source = path.read_text(encoding="utf-8")
         assert "nicegui" not in source, path

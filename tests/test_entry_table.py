@@ -1,4 +1,4 @@
-"""T-09: dynamic entry table - rows grow with names, scores accept only 0-100."""
+"""Dynamic entry table - rows grow with names, scores accept only 0-100."""
 
 import pytest
 from nicegui import ui

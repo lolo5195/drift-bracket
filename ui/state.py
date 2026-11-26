@@ -1,8 +1,8 @@
-"""AppState - the single source of truth for the GUI (PLAN §1.2, T-08).
+"""AppState - the single source of truth for the GUI.
 
 main.py creates exactly one AppState and passes it to every view. Views read
-and change only this object, so no module keeps its own globals and later
-tickets (T-09..T-16) extend the state in exactly one place.
+and change only this object, so no module keeps its own globals and new
+features extend the state in exactly one place.
 """
 
 from dataclasses import dataclass, field
@@ -21,16 +21,16 @@ class EntryRow:
     """One row of the "Kwalifikacje" table, kept exactly as the operator typed it.
 
     Not a QualificationResult: `Driver` is frozen (the name could not be edited
-    in place) and an empty score must not count as 0 while typing (PLAN §4.1).
-    T-10 turns these rows into `Driver`/`QualificationResult` when generating.
+    in place) and an empty score must not count as 0 while typing.
+    `generate_results` turns these rows into `Driver`/`QualificationResult` when generating.
     """
 
-    # Identity given when the row is created; becomes `Driver.id` in T-10.
+    # Identity given when the row is created; becomes `Driver.id` on generation.
     # Rows are only ever appended, so the id is also the row's L.p.
     driver_id: int
     name: str = ""
     # Score fields exactly as typed, so an empty field and an invalid one stay
-    # distinguishable; both are parsed only at generation (T-10).
+    # distinguishable; both are parsed only at generation.
     run1: str = ""
     run2: str = ""
 
@@ -88,12 +88,11 @@ class AppState:
     def generate_results(self) -> None:
         """Rebuild both standings tables from the typed rows ("Generuj wyniki").
 
-        Only here does an empty score become 0 (PLAN §4.1); the caller must
+        Only here does an empty score become 0; the caller must
         first check `rows_with_invalid_scores`, so no typo turns into 0.
         Unnamed rows are passed on as well: `split_standings` already drops
-        them (T-04), so that rule stays in one place. `bracket` is not
-        touched - it changes only through its own confirmed regeneration
-        (PLAN §4.1, T-11).
+        them, so that rule stays in one place. `bracket` is not
+        touched - it changes only through its own confirmed regeneration.
         """
         results = [
             QualificationResult(

@@ -1,4 +1,4 @@
-"""Tab "Kwalifikacje" - entry of drivers and their two qualification runs (T-09)."""
+"""Tab "Kwalifikacje" - entry of drivers and their two qualification runs."""
 
 from nicegui import ui
 from nicegui.events import ValueChangeEventArguments

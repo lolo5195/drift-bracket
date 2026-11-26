@@ -1,4 +1,4 @@
-"""T-06: match resolution, walkovers, podium flow, and corrections."""
+"""Match resolution, walkovers, podium flow, and corrections."""
 
 from copy import deepcopy
 
@@ -77,7 +77,7 @@ def _finish_higher_seed_tournament(bracket: TournamentBracket) -> None:
     _play_match_if_possible(bracket, "PLAYOFF")
 
 
-# --- DoD 1 and 2: full flow through FINAL, PLAYOFF, and podium ---
+# --- Full flow through FINAL, PLAYOFF, and podium ---
 
 def test_higher_seed_wins_full_tournament():
     standings = _make_main_standings(32)
@@ -131,7 +131,7 @@ def test_semifinal_losers_fill_correct_playoff_slots():
     )
 
 
-# --- DoD 3: None clicks, walkovers, and repeated clicks ---
+# --- None clicks, walkovers, and repeated clicks ---
 
 def test_none_click_is_noop_and_walkover_advances_driver():
     standings = _make_main_standings(28)
@@ -168,7 +168,7 @@ def test_ten_driver_bracket_reaches_complete_podium():
     assert bracket.podium[4] is _driver_at_seed(standings, 4)
 
 
-# --- DoD 4: a correction removes only dependent results ---
+# --- A correction removes only dependent results ---
 
 def test_t32_correction_clears_path_and_preserves_independent_matches():
     standings = _make_main_standings(32)

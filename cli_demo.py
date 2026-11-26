@@ -1,4 +1,4 @@
-"""T-07: console prototype — the first working product without any GUI.
+"""Console prototype — the first working product without any GUI.
 
 The script wires the finished engine (`logic/`) into a terminal session:
 
@@ -24,9 +24,9 @@ from models import Driver, QualificationResult, TournamentBracket
 # --- Sample data -------------------------------------------------------------
 
 # Twelve hardcoded entries: ten with a positive score and two with (0, 0).
-# This is the mandatory edge case from PLAN.md §4.3 ("10 drivers > 0"), so the
+# This is the client's required edge case ("10 drivers > 0"), so the
 # demo shows dashes for places 11-32, a 33+ table, walkovers, and "-" vs "-"
-# matches. The first four entries reproduce the tie-break example from §2.1:
+# matches. The first four entries reproduce the tie-break example:
 # (81,76) beats (56,81) beats (81,0), and (0,81) counts as best=81, worst=0.
 SAMPLE_RESULTS: list[QualificationResult] = [
     QualificationResult(Driver(1, "Jan Kowalski #77"), run1=81, run2=76),

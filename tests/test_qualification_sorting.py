@@ -62,7 +62,7 @@ def test_sort_tie_breaker_on_second_run(drivers):
     assert sorted_results[1].driver == d2
 
 
-# 4. Pełny remis (identyczna para wyników) -> kolejność wpisania (PLAN §2.1: stabilne sorted)
+# 4. Pełny remis (identyczna para wyników) -> kolejność wpisania (stabilne sorted)
 def test_sort_full_tie_keeps_input_order(drivers):
     d1, d2, _ = drivers
 
